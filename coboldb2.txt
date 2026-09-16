@@ -1,0 +1,66 @@
+CREATE TABLE CUSTOMER
+(
+    CUSTOMER_ID       INTEGER NOT NULL,
+    CUSTOMER_NAME     VARCHAR(30),
+    PHONE_NUMBER      VARCHAR(10),
+    DESTINATION       VARCHAR(20),
+    NO_OF_DAYS        INTEGER,
+    PRIMARY KEY (CUSTOMER_ID)
+);
+
+
+CREATE TABLE HOTEL
+(
+    HOTEL_ID          INTEGER NOT NULL,
+    HOTEL_NAME        VARCHAR(40),
+    DESTINATION       VARCHAR(20),
+    COST_PER_DAY      DECIMAL(8,2),
+    PRIMARY KEY (HOTEL_ID)
+);
+
+CREATE TABLE BOOKING
+(
+    BOOKING_ID        INTEGER NOT NULL,
+    CUSTOMER_ID       INTEGER,
+    HOTEL_ID          INTEGER,
+    TRAVEL_COST       DECIMAL(8,2),
+    TOTAL_COST        DECIMAL(10,2),
+    BOOKING_STATUS    CHAR(1),
+    PRIMARY KEY (BOOKING_ID)
+);
+
+           EXEC SQL
+              INSERT INTO CUSTOMER
+              (
+                 CUSTOMER_ID,
+                 CUSTOMER_NAME,
+                 PHONE_NUMBER,
+                 DESTINATION,
+                 NO_OF_DAYS
+              )
+              VALUES
+              (
+                 :WS-CUSTOMER-ID,
+                 :WS-CUSTOMER-NAME,
+                 :WS-PHONE-NUMBER,
+                 :WS-DESTINATION,
+                 :WS-NO-OF-DAYS
+              )
+           END-EXEC.
+
+           EXEC SQL
+              SELECT CUSTOMER_NAME,
+                     DESTINATION,
+                     NO_OF_DAYS
+                INTO :WS-CUSTOMER-NAME,
+                     :WS-DESTINATION,
+                     :WS-NO-OF-DAYS
+                FROM CUSTOMER
+               WHERE CUSTOMER_ID = :WS-CUSTOMER-ID
+           END-EXEC.
+
+           IF SQLCODE = 0
+               DISPLAY "CUSTOMER FOUND"
+           ELSE
+               DISPLAY "CUSTOMER NOT FOUND"
+           END-IF.

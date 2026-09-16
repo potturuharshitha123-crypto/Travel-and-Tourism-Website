@@ -1,0 +1,43 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TRAVEL01.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+
+       01 CUSTOMER-ID      PIC 9(05).
+       01 CUSTOMER-NAME    PIC X(30).
+       01 PHONE-NUMBER     PIC X(10).
+       01 DESTINATION      PIC X(20).
+       01 NO-OF-DAYS       PIC 9(02).
+
+       PROCEDURE DIVISION.
+
+           DISPLAY "===============================".
+           DISPLAY "   TRAVEL & TOURISM SYSTEM".
+           DISPLAY "===============================".
+
+           DISPLAY "ENTER CUSTOMER ID: ".
+           ACCEPT CUSTOMER-ID.
+
+           DISPLAY "ENTER CUSTOMER NAME: ".
+           ACCEPT CUSTOMER-NAME.
+
+           DISPLAY "ENTER PHONE NUMBER: ".
+           ACCEPT PHONE-NUMBER.
+
+           DISPLAY "ENTER DESTINATION: ".
+           ACCEPT DESTINATION.
+
+           DISPLAY "ENTER NUMBER OF DAYS: ".
+           ACCEPT NO-OF-DAYS.
+
+           DISPLAY " ".
+           DISPLAY "===== CUSTOMER DETAILS =====".
+
+           DISPLAY "CUSTOMER ID   : " CUSTOMER-ID.
+           DISPLAY "CUSTOMER NAME : " CUSTOMER-NAME.
+           DISPLAY "PHONE NUMBER  : " PHONE-NUMBER.
+           DISPLAY "DESTINATION   : " DESTINATION.
+           DISPLAY "NO OF DAYS    : " NO-OF-DAYS.
+
+           STOP RUN.

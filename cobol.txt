@@ -1,0 +1,101 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TRAVEL01.
+
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+
+           SELECT BOOKING-FILE
+               ASSIGN TO BOOKING
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS RANDOM
+               RECORD KEY IS WS-CUSTOMER-ID
+               FILE STATUS IS WS-FILE-STATUS.
+
+       DATA DIVISION.
+
+       FILE SECTION.
+
+       FD  BOOKING-FILE
+           RECORD CONTAINS 100 CHARACTERS.
+
+       01  BOOKING-RECORD.
+           05 WS-CUSTOMER-ID       PIC 9(05).
+           05 WS-CUSTOMER-NAME     PIC X(30).
+           05 WS-PHONE-NUMBER      PIC X(10).
+           05 WS-DESTINATION       PIC X(20).
+           05 WS-NO-OF-DAYS        PIC 9(02).
+           05 WS-HOTEL-COST        PIC 9(07)V99.
+           05 WS-FOOD-COST         PIC 9(07)V99.
+           05 WS-TRAVEL-COST       PIC 9(07)V99.
+           05 WS-TOTAL-COST        PIC 9(08)V99.
+           05 FILLER               PIC X(08).
+
+       WORKING-STORAGE SECTION.
+
+       01  WS-FILE-STATUS          PIC XX.
+
+       01  WS-HOTEL-PER-DAY        PIC 9(05)V99.
+       01  WS-FOOD-PER-DAY         PIC 9(05)V99.
+
+       PROCEDURE DIVISION.
+
+           OPEN I-O BOOKING-FILE.
+
+           DISPLAY "===============================".
+           DISPLAY " TRAVEL & TOURISM SYSTEM".
+           DISPLAY "===============================".
+
+           DISPLAY "ENTER CUSTOMER ID : ".
+           ACCEPT WS-CUSTOMER-ID.
+
+           DISPLAY "ENTER CUSTOMER NAME : ".
+           ACCEPT WS-CUSTOMER-NAME.
+
+           DISPLAY "ENTER PHONE NUMBER : ".
+           ACCEPT WS-PHONE-NUMBER.
+
+           DISPLAY "ENTER DESTINATION : ".
+           ACCEPT WS-DESTINATION.
+
+           DISPLAY "ENTER NUMBER OF DAYS : ".
+           ACCEPT WS-NO-OF-DAYS.
+
+           MOVE 2000 TO WS-HOTEL-PER-DAY.
+           MOVE 500  TO WS-FOOD-PER-DAY.
+           MOVE 1000 TO WS-TRAVEL-COST.
+
+           COMPUTE WS-HOTEL-COST =
+               WS-HOTEL-PER-DAY * WS-NO-OF-DAYS.
+
+           COMPUTE WS-FOOD-COST =
+               WS-FOOD-PER-DAY * WS-NO-OF-DAYS.
+
+           COMPUTE WS-TOTAL-COST =
+               WS-HOTEL-COST +
+               WS-FOOD-COST +
+               WS-TRAVEL-COST.
+
+           WRITE BOOKING-RECORD.
+
+           IF WS-FILE-STATUS = "00"
+               DISPLAY "BOOKING STORED SUCCESSFULLY"
+           ELSE
+               DISPLAY "ERROR WHILE STORING BOOKING"
+               DISPLAY "FILE STATUS : " WS-FILE-STATUS
+           END-IF.
+
+           DISPLAY " ".
+           DISPLAY "========= BOOKING DETAILS =========".
+           DISPLAY "CUSTOMER ID  : " WS-CUSTOMER-ID.
+           DISPLAY "CUSTOMER NAME: " WS-CUSTOMER-NAME.
+           DISPLAY "DESTINATION  : " WS-DESTINATION.
+           DISPLAY "DAYS         : " WS-NO-OF-DAYS.
+           DISPLAY "HOTEL COST   : " WS-HOTEL-COST.
+           DISPLAY "FOOD COST    : " WS-FOOD-COST.
+           DISPLAY "TRAVEL COST  : " WS-TRAVEL-COST.
+           DISPLAY "TOTAL COST   : " WS-TOTAL-COST.
+
+           CLOSE BOOKING-FILE.
+
+           STOP RUN.

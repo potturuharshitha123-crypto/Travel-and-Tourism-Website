@@ -1,0 +1,34 @@
+IDENTIFICATION DIVISION.
+       PROGRAM-ID. TRAVEL01.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+
+       01 HOTEL-COST-PER-DAY  PIC 9(05)V99.
+       01 FOOD-COST-PER-DAY   PIC 9(05)V99.
+       01 TRAVEL-COST         PIC 9(06)V99.
+       01 HOTEL-TOTAL         PIC 9(07)V99.
+       01 FOOD-TOTAL          PIC 9(07)V99.
+       01 TOTAL-COST          PIC 9(08)V99.
+
+       PROCEDURE DIVISION.
+           MOVE 2000 TO HOTEL-COST-PER-DAY.
+           MOVE 500  TO FOOD-COST-PER-DAY.
+           MOVE 1000 TO TRAVEL-COST.
+
+           COMPUTE HOTEL-TOTAL =
+               HOTEL-COST-PER-DAY * NO-OF-DAYS.
+
+           COMPUTE FOOD-TOTAL =
+               FOOD-COST-PER-DAY * NO-OF-DAYS.
+
+           COMPUTE TOTAL-COST =
+               HOTEL-TOTAL + FOOD-TOTAL + TRAVEL-COST.
+
+           DISPLAY " ".
+           DISPLAY "===== TRIP BUDGET =====".
+           DISPLAY "HOTEL COST : " HOTEL-TOTAL.
+           DISPLAY "FOOD COST  : " FOOD-TOTAL.
+           DISPLAY "TRAVEL COST: " TRAVEL-COST.
+           DISPLAY "TOTAL COST : " TOTAL-COST.
+           stop run. 
