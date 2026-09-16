@@ -1,0 +1,80 @@
+# Travel & Tourism Management System
+
+## Project Description
+
+The Travel & Tourism Management System is a Mainframe-based application developed to manage customer details, travel destinations, hotel information, bookings, cancellations, and estimated travel expenses.
+
+## Technologies Used
+
+* COBOL
+* JCL
+* VSAM KSDS
+* DB2
+* Embedded SQL
+
+## Main Features
+
+1. Customer Registration
+2. Destination Management
+3. Hotel Details
+4. New Booking
+5. Booking Search
+6. Booking Update
+7. Booking Cancellation
+8. Travel Budget Calculation
+
+## Technology Usage
+
+### COBOL
+
+Used to implement the main business logic, customer processing, booking operations, and budget calculations.
+
+### JCL
+
+Used to execute COBOL programs and manage datasets.
+
+### VSAM
+
+VSAM KSDS is used to store and retrieve booking records using Customer ID as the key.
+
+### DB2
+
+DB2 is used to store customer, hotel, and booking information.
+
+### Embedded SQL
+
+Embedded SQL is used to perform INSERT, SELECT, UPDATE, and DELETE operations from COBOL programs.
+
+## Project Flow
+
+Customer Registration
+↓
+Destination Selection
+↓
+Hotel Selection
+↓
+Enter Number of Days
+↓
+Calculate Estimated Budget
+↓
+Create Booking
+↓
+Store Booking Information
+
+## Sample Budget Calculation
+
+Hotel Cost = Hotel Cost Per Day × Number of Days
+
+Food Cost = Food Cost Per Day × Number of Days
+
+Total Cost = Hotel Cost + Food Cost + Travel Cost
+
+## Future Enhancements
+
+* CICS online application
+* Multiple destinations
+* Online booking
+* User login
+* Real-time hotel information
+* Payment processing
+* Detailed travel reports
